@@ -1,9 +1,35 @@
-Django
+#Django
+#djangorestframework
+#django-cors-headers
+#django-filter
+#django-storages
+#psycopg2-binary==2.9.9
+#Pillow
+#sentry-sdk
+#gunicorn
+
+# Core framework
+django
 djangorestframework
+
+# Database driver (psycopg3 — Django >= 4.2 auto-detects)
+psycopg[binary]
+
+# Settings / env
+python-decouple
+dj-database-url
+
+# CORS
 django-cors-headers
+
+# Filtering (registered as django_filters in INSTALLED_APPS)
 django-filter
-django-storages
-psycopg2-binary==2.9.9
+
+# Image handling (required by ImageField)
 Pillow
+
+# OpenAPI / Swagger schema
+drf-spectacular
+
+# Error tracking
 sentry-sdk
-gunicorn

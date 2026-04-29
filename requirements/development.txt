@@ -1,0 +1,14 @@
+-r common.txt
+
+# Lint + format
+ruff
+pre-commit
+
+# Debugging
+django-debug-toolbar
+
+# Tests
+pytest-django
+pytest-cov
+factory-boy
+faker

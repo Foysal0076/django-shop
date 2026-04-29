@@ -1,8 +1,19 @@
+[project]
+name = "djangoshop"
+version = "0.1.0"
+description = "Django Shop — production-grade e-commerce REST API"
+requires-python = ">=3.14"
+
+
 [tool.black]
 line-length = 79
-target-version = ['py312']
+target-version = ['py314']
 include = '\.pyi?$'
 extend-exclude = 'migrations/*'
+
+
+[tool.ruff.format]
+quote-style = "single"
 
 
 [tool.ruff.lint.isort]

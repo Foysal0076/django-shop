@@ -12,7 +12,7 @@ class DynamicFieldsModelSerializer(ModelSerializer):
 
     def __init__(self, *args, **kwargs):
         # Don't pass the 'fields' arg up to the superclass
-        fields = kwargs.pop("fields", None)
+        fields = kwargs.pop('fields', None)
 
         # Instantiate the superclass normally
         super().__init__(*args, **kwargs)
@@ -26,7 +26,7 @@ class DynamicFieldsModelSerializer(ModelSerializer):
 
 
 def create_validated_instance(serializer: Serializer, request: Request):
-    serializer = serializer(data=request.data, context={"request": request})
+    serializer = serializer(data=request.data, context={'request': request})
     serializer.is_valid(raise_exception=True)
     return serializer.save(), serializer.validated_data
 

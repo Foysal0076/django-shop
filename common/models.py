@@ -26,20 +26,20 @@ class BaseModel(models.Model):
     """
 
     uuid = models.UUIDField(
-        verbose_name=_("UUID"), unique=True, default=uuid.uuid4, editable=False
+        verbose_name=_('UUID'), unique=True, default=uuid.uuid4, editable=False
     )
 
     created_by = models.ForeignKey(
         to=user_model,
-        verbose_name=_("Created by"),
+        verbose_name=_('Created by'),
         null=True,
         blank=True,
-        related_name="%(class)s_created",
+        related_name='%(class)s_created',
         on_delete=models.SET_NULL,
     )
 
     created_at = models.DateTimeField(
-        verbose_name=_("Created at"),
+        verbose_name=_('Created at'),
         auto_now_add=True,
         editable=False,
         db_index=True,
@@ -47,15 +47,15 @@ class BaseModel(models.Model):
 
     updated_by = models.ForeignKey(
         to=user_model,
-        verbose_name=_("Updated by"),
+        verbose_name=_('Updated by'),
         null=True,
         blank=True,
-        related_name="%(class)s_updated",
+        related_name='%(class)s_updated',
         on_delete=models.SET_NULL,
     )
 
     updated_at = models.DateTimeField(
-        verbose_name=_("Updated at"),
+        verbose_name=_('Updated at'),
         auto_now=True,
         null=True,
         blank=True,
@@ -63,18 +63,18 @@ class BaseModel(models.Model):
 
     deleted_by = models.ForeignKey(
         to=user_model,
-        verbose_name=_("Deleted by"),
+        verbose_name=_('Deleted by'),
         null=True,
         blank=True,
-        related_name="%(class)s_deleted",
+        related_name='%(class)s_deleted',
         on_delete=models.SET_NULL,
     )
 
     deleted_at = models.DateTimeField(
-        verbose_name=_("Deleted at"), null=True, blank=True, default=None
+        verbose_name=_('Deleted at'), null=True, blank=True, default=None
     )
 
-    is_deleted = models.BooleanField(verbose_name=_("Is deleted"), default=False)
+    is_deleted = models.BooleanField(verbose_name=_('Is deleted'), default=False)
 
     objects = IsDeletedManager()
 
